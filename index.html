@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshar Anodizing &amp; Powder Coating – Billing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#eef1f5;--panel:#fff;--ink:#0f172a;--mute:#64748b;--line:#e2e8f0;--navy:#0f2a47;--amber:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:var(--navy);color:#fff;padding:10px 16px;font-weight:700;border-bottom:3px solid var(--amber)}
+.app{display:grid;grid-template-columns:minmax(300px,430px) 1fr;gap:16px;padding:16px;align-items:start}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;max-height:calc(100vh - 90px);overflow:auto}
+@media(max-width:900px){.panel{max-height:none}}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--navy);margin:16px 0 6px;border-left:3px solid var(--amber);padding-left:6px}
+label{display:block;font-size:12px;color:var(--mute);margin:6px 0 2px}
+input,textarea,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+textarea{resize:vertical;min-height:48px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;font-size:14px}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600;width:100%;padding:12px}
+.btn.sm{padding:6px 10px;font-size:12px}
+.item{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;background:#f8fafc}
+.item .g{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}
+.item .w{grid-column:1/-1}
+.x{float:right;background:none;border:none;color:#dc2626;cursor:pointer;font-size:12px}
+details{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:10px}
+summary{cursor:pointer;font-size:13px;font-weight:600}
+.hint{font-size:12px;color:var(--mute);margin:6px 0 0}
+.preview{display:flex;flex-direction:column;gap:18px;align-items:center;overflow:auto}
+/* ===== A5 pages ===== */
+.page{width:148mm;min-height:210mm;background:#fff;color:#111;font-size:10px;line-height:1.35;box-shadow:0 4px 18px rgba(15,42,71,.25);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.page *{color:inherit}
+.hd{background:linear-gradient(120deg,#0f2a47,#1b4a7a);color:#fff;padding:7mm 8mm 5mm;display:flex;gap:10px;align-items:center}
+.lg{width:19mm;height:19mm;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;padding:1.5mm}
+.lg img,.lg svg{max-width:100%;max-height:100%}
+.bn{font-size:21px;font-weight:800;letter-spacing:.08em;line-height:1}
+.bs{font-size:10.5px;font-weight:600;color:#fbbf24;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.ba{font-size:8.5px;opacity:.9;margin-top:3px}
+.stripe{height:2mm;background:repeating-linear-gradient(135deg,#f59e0b 0 6px,#fbbf24 6px 12px)}
+.bd{padding:4mm 8mm 0;display:flex;flex-direction:column;flex:1}
+.tl{display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm}
+.pill{background:#f59e0b;color:#0f2a47;font-weight:800;font-size:13px;letter-spacing:.08em;padding:3px 12px;border-radius:20px}
+.mt{text-align:right;font-size:10px}
+.mt b{font-size:11px}
+.two{display:flex;gap:6px}
+.box{flex:1;border:1px solid #cbd5e1;border-left:3px solid #f59e0b;border-radius:4px;padding:4px 6px;min-height:15mm}
+.box small{display:block;font-weight:700;text-transform:uppercase;font-size:8px;color:#64748b;letter-spacing:.05em}
+table.t{width:100%;border-collapse:collapse;margin-top:3mm}
+.t th{background:#0f2a47;color:#fff;font-size:9px;padding:4px;text-align:left}
+.t td{padding:4px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.t tr:nth-child(even) td{background:#f8fafc}
+.r{text-align:right!important}.c{text-align:center!important}
+.tot{margin-left:auto;width:56%;margin-top:3mm;border:1px solid #cbd5e1;border-radius:4px;overflow:hidden}
+.tot div{display:flex;justify-content:space-between;padding:2px 6px}
+.tot .g{background:#0f2a47;color:#fff;font-weight:800;font-size:12px;padding:4px 6px}
+.words{margin-top:3px;font-style:italic;font-size:9.5px}
+.nt{font-size:9px;color:#475569;margin-top:3px}
+.grow{flex:1}
+.sig{display:flex;justify-content:space-between;gap:14px;margin:12mm 0 3mm}
+.sig div{flex:1;border-top:1px solid #0f2a47;text-align:center;padding-top:2px;font-size:9px;font-weight:600}
+.ft{background:#0f2a47;color:#fff;text-align:center;font-size:8.5px;padding:2.5mm;margin-top:auto}
+@page{size:A5 portrait;margin:0}
+@media print{
+ body{background:#fff}.top,.panel{display:none}.app{display:block;padding:0}
+ .preview{display:block}.page{box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="top">Akshar Anodizing &amp; Powder Coating — Invoice &amp; Delivery Challan</div>
+<div class="app">
+ <div class="panel">
+  <button class="btn pri" onclick="makePdf()" id="dl">⬇ Download Invoice + Challan (one PDF)</button>
+  <div style="display:flex;gap:8px;margin-top:8px">
+   <button class="btn" style="flex:1" onclick="printBoth()">Print both</button>
+   <button class="btn" style="flex:1" onclick="newDoc()">New (next no.)</button>
+  </div>
+
+  <h2>Customer</h2>
+  <label>Saved customers</label>
+  <div style="display:flex;gap:6px"><select id="cs" onchange="pickCust()"></select><button class="btn sm" onclick="delCust()">Delete</button></div>
+  <label>Customer name</label><input data-d="cname">
+  <label>Address</label><textarea data-d="caddr"></textarea>
+  <div class="row"><div><label>GSTIN</label><input data-d="cgstin"></div><div><label>Vehicle no.</label><input data-d="vehicle"></div></div>
+  <div class="row"><div><label>Invoice no.</label><input data-d="inv"></div><div><label>Challan no.</label><input data-d="ch"></div></div>
+  <div class="row"><div><label>Date</label><input type="date" data-d="date"></div><div><label>PO / Order ref.</label><input data-d="po"></div></div>
+
+  <h2>Items</h2>
+  <datalist id="dlist"></datalist>
+  <div id="items"></div>
+  <button class="btn" onclick="addItem()">+ Add item</button>
+  <p class="hint">Item, rate, unit and HSN are saved automatically. Next time, type the item name and everything fills in.</p>
+  <h2>Discount (optional)</h2>
+  <div class="row">
+   <div><label>Discount type</label><select data-d="dt"><option value="n">No discount</option><option value="p">Percent (%)</option><option value="f">Flat amount (₹)</option></select></div>
+   <div id="dvBox"><label>Discount value</label><input type="number" data-d="dv" step="0.01" min="0"></div>
+  </div>
+  <h2>GST (optional)</h2>
+  <div class="row">
+   <div><label>GST type</label><select data-d="gt"><option value="n">No GST</option><option value="cs">CGST + SGST</option><option value="i">IGST</option></select></div>
+   <div id="gstBox"><label>GST %</label><input type="number" data-d="gst" step="0.5" min="0"></div>
+  </div>
+  <label>Notes</label><textarea data-d="notes"></textarea>
+
+  <details><summary>Saved items</summary>
+   <div style="display:flex;gap:6px;margin-top:6px"><select id="ci"></select><button class="btn sm" onclick="delCat()">Delete</button></div>
+   <p class="hint">Items with their rate, unit and HSN are saved as you type them. Customers are saved when you download or print.</p>
+  </details>
+  <details><summary>Brand details (address, phone, GSTIN, bank, logo)</summary>
+   <label>Logo</label><input type="file" accept="image/*" id="logo">
+   <label>Address</label><textarea data-b="addr"></textarea>
+   <div class="row"><div><label>Phone</label><input data-b="phone"></div><div><label>GSTIN</label><input data-b="gstin"></div></div>
+   <label>Bank / UPI / terms (on invoice)</label><textarea data-b="terms"></textarea>
+  </details>
+ </div>
+ <div class="preview"><div class="page" id="pInv"></div><div class="page" id="pCh"></div></div>
+</div>
+
+<script>
+var K='akshar_billing_v1',NAME='Akshar Anodizing & Powder Coating';
+var blank=function(){return{d:'',h:'',q:1,u:'Pcs',r:0}};
+var s={b:{addr:'',phone:'',gstin:'',terms:'',logo:''},
+ d:{inv:'1',ch:'1',date:new Date().toISOString().slice(0,10),cname:'',caddr:'',cgstin:'',vehicle:'',po:'',notes:'',gst:'18',gt:'cs',dt:'n',dv:'0',items:[blank()]},
+ customers:[],catalog:[]};
+try{var v=JSON.parse(localStorage.getItem(K)||'null');if(v){s.b=Object.assign(s.b,v.b);s.d=Object.assign(s.d,v.d);s.customers=v.customers||[];s.catalog=v.catalog||[]}}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nl(x){return esc(x).replace(/\n/g,'<br>')}
+function money(n){return Number(n||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fdate(d){if(!d)return '';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function words(n){n=Math.round(n);if(!n)return 'Zero';
+ var a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ function two(x){return x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'')}
+ function three(x){return (x>99?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'')}
+ var o='',cr=Math.floor(n/1e7),lk=Math.floor(n/1e5)%100,th=Math.floor(n/1e3)%100,r=n%1000;
+ if(cr)o+=two(cr)+' Crore ';if(lk)o+=two(lk)+' Lakh ';if(th)o+=two(th)+' Thousand ';if(r)o+=three(r);return o.trim()}
+var MONO='<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#0f2a47"/><path d="M50 18 80 82H66l-5-12H39l-5 12H20Z M44 58h12l-6-16Z" fill="#f59e0b" fill-rule="evenodd"/></svg>';
+var fileLogo='';
+(function(){var i=new Image();i.onload=function(){fileLogo='logo.png';render()};i.src='logo.png'})();
+function logoHtml(){var src=s.b.logo||fileLogo;return src?'<img src="'+src+'" alt="">':MONO}
+function head(title,no){var b=s.b;
+ return '<div class="hd"><div class="lg">'+logoHtml()+'</div><div><div class="bn">AKSHAR</div><div class="bs">Anodizing &amp; Powder Coating</div><div class="ba">'+nl(b.addr)+(b.phone?' &nbsp;|&nbsp; Ph: '+esc(b.phone):'')+(b.gstin?' &nbsp;|&nbsp; GSTIN: '+esc(b.gstin):'')+'</div></div></div><div class="stripe"></div>'
+ +'<div class="bd"><div class="tl"><div class="pill">'+title+'</div><div class="mt"><b>No: '+esc(no)+'</b><br>Date: '+fdate(s.d.date)+(s.d.po?'<br>Ref: '+esc(s.d.po):'')+'</div></div>'}
+function party(label,showVeh){var d=s.d;
+ return '<div class="two"><div class="box"><small>'+label+'</small><b>'+esc(d.cname)+'</b><br>'+nl(d.caddr)+(d.cgstin?'<br>GSTIN: '+esc(d.cgstin):'')+'</div>'+(showVeh?'<div class="box" style="max-width:36%"><small>Vehicle no.</small>'+esc(d.vehicle)+'</div>':'')+'</div>'}
+function render(){
+ var d=s.d,sub=0,rowsI='',rowsC='';
+ d.items.forEach(function(it,i){var amt=(+it.q||0)*(+it.r||0);sub+=amt;
+  rowsI+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.d)+'</td><td class="c">'+esc(it.h)+'</td><td class="r">'+esc(it.q)+' '+esc(it.u)+'</td><td class="r">'+money(it.r)+'</td><td class="r">'+money(amt)+'</td></tr>';
+  rowsC+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.d)+'</td><td class="c">'+esc(it.h)+'</td><td class="r">'+esc(it.q)+' '+esc(it.u)+'</td></tr>'});
+ var p=+d.gst||0,dv=+d.dv||0,disc=d.dt==='p'?sub*dv/100:(d.dt==='f'?dv:0);if(disc>sub)disc=sub;
+ var net=sub-disc,gst=d.gt==='n'?0:net*p/100,tot=net+gst,tx='';
+ var dr=disc>0?'<div><span>Discount'+(d.dt==='p'?' ('+dv+'%)':'')+'</span><span>- '+money(disc)+'</span></div>'+(d.gt!=='n'&&p?'<div><span>Taxable amount</span><span>'+money(net)+'</span></div>':''):'';
+ if(d.gt==='cs'&&p)tx='<div><span>CGST @ '+p/2+'%</span><span>'+money(gst/2)+'</span></div><div><span>SGST @ '+p/2+'%</span><span>'+money(gst/2)+'</span></div>';
+ else if(d.gt==='i'&&p)tx='<div><span>IGST @ '+p+'%</span><span>'+money(gst)+'</span></div>';
+ var notes=d.notes?'<div class="nt"><b>Notes:</b> '+nl(d.notes)+'</div>':'';
+ var inv=head(d.gt==='n'?'INVOICE':'TAX INVOICE',d.inv)+party('Bill to',false)
+  +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsI+'</tbody></table>'
+  +'<div class="tot"><div><span>Subtotal</span><span>'+money(sub)+'</span></div>'+dr+tx+'<div class="g"><span>Total ₹</span><span>'+money(tot)+'</span></div></div>'
+  +'<div class="words">Rupees '+words(tot)+' only</div>'+notes
+  +(s.b.terms?'<div class="nt"><b>Bank / Terms:</b><br>'+nl(s.b.terms)+'</div>':'')
+  +'<div class="grow"></div><div class="sig"><div>Customer signature</div><div>For '+NAME+'</div></div></div><div class="ft">Thank you for your business • Computer generated invoice</div>';
+ var ch=head('DELIVERY CHALLAN',d.ch)+party('Deliver to',true)
+  +'<table class="t"><thead><tr><th class="c" style="width:7%">#</th><th>Description of goods / job work</th><th class="c" style="width:15%">HSN</th><th class="r" style="width:18%">Qty</th></tr></thead><tbody>'+rowsC+'</tbody></table>'+notes
+  +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>For '+NAME+'</div></div></div><div class="ft">Goods received in good condition • Not for sale</div>';
+ pInv.innerHTML=inv;pCh.innerHTML=ch;
+ gstBox.style.display=d.gt==='n'?'none':'';dvBox.style.display=d.dt==='n'?'none':'';
+}
+function buildItems(){
+ items.innerHTML=s.d.items.map(function(it,i){
+  return '<div class="item"><button class="x" onclick="delItem('+i+')">Remove</button><button class="x" style="margin-right:12px;color:#0f2a47" onclick="saveItemBtn('+i+',this)">💾 Save item &amp; rate</button><div class="g">'
+  +'<div class="w"><label>Item / description</label><input list="dlist" data-i="'+i+'" data-f="d" value="'+esc(it.d)+'"></div>'
+  +'<div><label>HSN</label><input data-i="'+i+'" data-f="h" value="'+esc(it.h)+'"></div>'
+  +'<div><label>Qty</label><input type="number" data-i="'+i+'" data-f="q" value="'+esc(it.q)+'"></div>'
+  +'<div><label>Unit</label><input data-i="'+i+'" data-f="u" value="'+esc(it.u)+'"></div>'
+  +'<div><label>Rate ₹</label><input type="number" data-i="'+i+'" data-f="r" value="'+esc(it.r)+'"></div></div></div>'}).join('');
+}
+function lists(){
+ dlist.innerHTML=s.catalog.map(function(c){return '<option value="'+esc(c.d)+'" label="₹'+esc(c.r)+' / '+esc(c.u)+'">'}).join('');
+ cs.innerHTML='<option value="">— choose saved customer —</option>'+s.customers.map(function(c,i){return '<option value="'+i+'">'+esc(c.name)+'</option>'}).join('');
+ ci.innerHTML=s.catalog.length?s.catalog.map(function(c,i){return '<option value="'+i+'">'+esc(c.d)+' — ₹'+esc(c.r)+' / '+esc(c.u)+'</option>'}).join(''):'<option value="">No saved items yet</option>';
+}
+function addItem(){s.d.items.push(blank());buildItems();render();save()}
+function delItem(i){if(s.d.items.length>1)s.d.items.splice(i,1);buildItems();render();save()}
+function pickCust(){var c=s.customers[cs.value];if(!c)return;s.d.cname=c.name;s.d.caddr=c.addr;s.d.cgstin=c.gstin;fill();render();save()}
+function delCust(){if(cs.value===''||!confirm('Delete this saved customer?'))return;s.customers.splice(cs.value,1);lists();save()}
+function delCat(){if(ci.value===''||!confirm('Delete this saved item?'))return;s.catalog.splice(ci.value,1);lists();save()}
+function saveItem(i){var it=s.d.items[i];if(!it||!it.d.trim())return false;
+ var n=it.d.trim().toLowerCase(),k=s.catalog.findIndex(function(c){return c.d.trim().toLowerCase()===n}),rec={d:it.d.trim(),h:it.h,u:it.u,r:it.r};
+ if(k>=0)s.catalog[k]=rec;else s.catalog.push(rec);lists();save();return true}
+function saveItemBtn(i,b){if(!saveItem(i)){alert('Please type the item name first.');return}
+ var o=b.innerHTML;b.innerHTML='Saved ✓';setTimeout(function(){b.innerHTML=o},1200)}
+function remember(){var d=s.d;
+ if(d.cname.trim()){var n=d.cname.trim().toLowerCase(),i=s.customers.findIndex(function(c){return c.name.trim().toLowerCase()===n});
+  var rec={name:d.cname.trim(),addr:d.caddr,gstin:d.cgstin};if(i>=0)s.customers[i]=rec;else s.customers.push(rec)}
+ d.items.forEach(function(it){if(!it.d.trim())return;var n=it.d.trim().toLowerCase(),i=s.catalog.findIndex(function(c){return c.d.trim().toLowerCase()===n});
+  var rec={d:it.d.trim(),h:it.h,u:it.u,r:it.r};if(i>=0)s.catalog[i]=rec;else s.catalog.push(rec)});
+ lists();save()}
+function newDoc(){var a=parseInt(s.d.inv,10),b=parseInt(s.d.ch,10);
+ s.d=Object.assign(s.d,{inv:String((isNaN(a)?0:a)+1),ch:String((isNaN(b)?0:b)+1),cname:'',caddr:'',cgstin:'',vehicle:'',po:'',notes:'',dt:'n',dv:'0',items:[blank()]});
+ fill();buildItems();render();save()}
+function fill(){document.querySelectorAll('[data-b]').forEach(function(e){e.value=s.b[e.dataset.b]||''});
+ document.querySelectorAll('[data-d]').forEach(function(e){e.value=s.d[e.dataset.d]==null?'':s.d[e.dataset.d]})}
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.dataset.b)s.b[t.dataset.b]=t.value;else if(t.dataset.d)s.d[t.dataset.d]=t.value;
+ else if(t.dataset.i!==undefined)s.d.items[+t.dataset.i][t.dataset.f]=t.value;else return;render();save()});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.dataset.f==='d'){var n=t.value.trim().toLowerCase(),c=s.catalog.find(function(x){return x.d.trim().toLowerCase()===n});
+  if(c){var it=s.d.items[+t.dataset.i];it.h=c.h;it.u=c.u;it.r=c.r;buildItems();render();save()}
+  else saveItem(+t.dataset.i)}
+ else if(t.dataset.f==='h'||t.dataset.f==='u'||t.dataset.f==='r')saveItem(+t.dataset.i)});
+logo.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();
+ r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);s.b.logo=c.toDataURL('image/png');render();save()};im.src=r.result};r.readAsDataURL(f)});
+function check(){if(!s.d.cname.trim()){alert('Please enter the customer name first.');return false}remember();return true}
+function printBoth(){if(!check())return;window.print()}
+async function makePdf(){
+ if(!check())return;var btn=dl,old=btn.textContent;btn.textContent='Preparing PDF…';btn.disabled=true;
+ try{
+  var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',orientation:'portrait'}),W=148,H=210,first=true;
+  var els=[pInv,pCh];
+  for(var k=0;k<els.length;k++){
+   var c=await html2canvas(els[k],{scale:3,backgroundColor:'#ffffff',useCORS:true});
+   var slice=H*c.width/W,n=Math.max(1,Math.ceil(c.height/slice-0.02));
+   for(var p=0;p<n;p++){
+    var h=Math.min(slice,c.height-p*slice),t=document.createElement('canvas');t.width=c.width;t.height=h;
+    var x=t.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,t.width,t.height);x.drawImage(c,0,p*slice,c.width,h,0,0,c.width,h);
+    if(!first)pdf.addPage('a5','portrait');first=false;
+    pdf.addImage(t.toDataURL('image/jpeg',0.95),'JPEG',0,0,W,h*W/c.width);
+   }
+  }
+  var nm=(s.d.cname||'Customer').replace(/[^\w]+/g,'_');
+  pdf.save('Akshar_Inv'+s.d.inv+'_Challan'+s.d.ch+'_'+nm+'.pdf');
+ }catch(e){alert('Could not create the PDF. Try "Print both" and choose Save as PDF.')}
+ btn.textContent=old;btn.disabled=false;
+}
+fill();buildItems();lists();render();
+</script>
+</body>
+</html>
