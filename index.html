@@ -63,10 +63,19 @@ table.t{width:100%;border-collapse:collapse;margin-top:3mm}
 .sig{display:flex;justify-content:space-between;gap:14px;margin:12mm 0 3mm}
 .sig div{flex:1;border-top:1px solid #0f2a47;text-align:center;padding-top:2px;font-size:9px;font-weight:600}
 .ft{background:#0f2a47;color:#fff;text-align:center;font-size:8.5px;padding:2.5mm;margin-top:auto}
+.mobbar{display:none;position:fixed;left:0;right:0;bottom:0;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--line);z-index:20}
+.mobbar .btn{flex:1}.mobbar .btn.pri{flex:2;width:auto;padding:11px}
+@media(max-width:900px){
+ .panel{padding:12px}
+ input,textarea,select{font-size:16px}
+ .preview{gap:12px;overflow:hidden;padding-bottom:76px}
+ .mobbar{display:flex}
+}
+@media(max-width:520px){.item .g{grid-template-columns:1fr 1fr}.app{padding:8px}.top{font-size:13px;padding:9px 12px}}
 @page{size:A5 portrait;margin:0}
 @media print{
  body{background:#fff}.top,.panel{display:none}.app{display:block;padding:0}
- .preview{display:block}.page{box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .preview{display:block;overflow:visible}.mobbar{display:none!important}.page{zoom:1!important;box-shadow:none;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -74,7 +83,7 @@ table.t{width:100%;border-collapse:collapse;margin-top:3mm}
 <div class="top">Akshar Anodizing &amp; Powder Coating — Invoice &amp; Delivery Challan</div>
 <div class="app">
  <div class="panel">
-  <button class="btn pri" onclick="makePdf()" id="dl">⬇ Download Invoice + Challan (one PDF)</button>
+  <button class="btn pri dlb" onclick="makePdf()">⬇ Download Invoice + Challan (one PDF)</button>
   <div style="display:flex;gap:8px;margin-top:8px">
    <button class="btn" style="flex:1" onclick="printBoth()">Print both</button>
    <button class="btn" style="flex:1" onclick="newDoc()">New (next no.)</button>
@@ -117,6 +126,7 @@ table.t{width:100%;border-collapse:collapse;margin-top:3mm}
    <label>Bank / UPI / terms (on invoice)</label><textarea data-b="terms"></textarea>
   </details>
  </div>
+ <div class="mobbar"><button class="btn" onclick="document.querySelector('.preview').scrollIntoView({behavior:'smooth'})">Preview</button><button class="btn pri dlb" onclick="makePdf()">⬇ Download PDF</button></div>
  <div class="preview"><div class="page" id="pInv"></div><div class="page" id="pCh"></div></div>
 </div>
 
@@ -168,8 +178,11 @@ function render(){
   +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description of goods / job work</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsC+'</tbody></table>'+totHtml+notes
   +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>For '+NAME+'</div></div></div><div class="ft">Goods received in good condition</div>';
  pInv.innerHTML=inv;pCh.innerHTML=ch;
- gstBox.style.display=d.gt==='n'?'none':'';dvBox.style.display=d.dt==='n'?'none':'';
+ gstBox.style.display=d.gt==='n'?'none':'';dvBox.style.display=d.dt==='n'?'none':'';fit();
 }
+var MM=148*96/25.4;
+function fit(){var w=document.querySelector('.preview').clientWidth||MM,z=Math.min(1,(w-2)/MM);pInv.style.zoom=z;pCh.style.zoom=z}
+window.addEventListener('resize',fit);
 function buildItems(){
  items.innerHTML=s.d.items.map(function(it,i){
   return '<div class="item"><button class="x" onclick="delItem('+i+')">Remove</button><button class="x" style="margin-right:12px;color:#0f2a47" onclick="saveItemBtn('+i+',this)">💾 Save item &amp; rate</button><div class="g">'
@@ -219,12 +232,14 @@ logo.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
 function check(){if(!s.d.cname.trim()){alert('Please enter the customer name first.');return false}remember();return true}
 function printBoth(){if(!check())return;window.print()}
 async function makePdf(){
- if(!check())return;var btn=dl,old=btn.textContent;btn.textContent='Preparing PDF…';btn.disabled=true;
+ if(!check())return;var btns=document.querySelectorAll('.dlb'),pv=document.querySelector('.preview');
+ btns.forEach(function(b){b.dataset.t=b.textContent;b.textContent='Preparing PDF…';b.disabled=true});
+ pInv.style.zoom=1;pCh.style.zoom=1;pv.style.overflow='visible';await new Promise(function(r){setTimeout(r,80)});
  try{
   var pdf=new window.jspdf.jsPDF({unit:'mm',format:'a5',orientation:'portrait'}),W=148,H=210,first=true;
   var els=[pInv,pCh];
   for(var k=0;k<els.length;k++){
-   var c=await html2canvas(els[k],{scale:3,backgroundColor:'#ffffff',useCORS:true});
+   var c=await html2canvas(els[k],{scale:3,backgroundColor:'#ffffff',useCORS:true,windowWidth:900});
    var slice=H*c.width/W,n=Math.max(1,Math.ceil(c.height/slice-0.02));
    for(var p=0;p<n;p++){
     var h=Math.min(slice,c.height-p*slice),t=document.createElement('canvas');t.width=c.width;t.height=h;
@@ -236,7 +251,7 @@ async function makePdf(){
   var nm=(s.d.cname||'Customer').replace(/[^\w]+/g,'_');
   pdf.save('Akshar_Inv'+s.d.inv+'_Challan'+s.d.ch+'_'+nm+'.pdf');
  }catch(e){alert('Could not create the PDF. Try "Print both" and choose Save as PDF.')}
- btn.textContent=old;btn.disabled=false;
+ pv.style.overflow='';fit();btns.forEach(function(b){b.textContent=b.dataset.t;b.disabled=false});
 }
 fill();buildItems();lists();render();
 </script>
