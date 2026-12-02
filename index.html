@@ -151,22 +151,22 @@ function render(){
  var d=s.d,sub=0,rowsI='',rowsC='';
  d.items.forEach(function(it,i){var amt=(+it.q||0)*(+it.r||0);sub+=amt;
   rowsI+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.d)+'</td><td class="c">'+esc(it.h)+'</td><td class="r">'+esc(it.q)+' '+esc(it.u)+'</td><td class="r">'+money(it.r)+'</td><td class="r">'+money(amt)+'</td></tr>';
-  rowsC+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.d)+'</td><td class="c">'+esc(it.h)+'</td><td class="r">'+esc(it.q)+' '+esc(it.u)+'</td></tr>'});
+  rowsC+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.d)+'</td><td class="c">'+esc(it.h)+'</td><td class="r">'+esc(it.q)+' '+esc(it.u)+'</td><td class="r">'+money(it.r)+'</td><td class="r">'+money(amt)+'</td></tr>'});
  var p=+d.gst||0,dv=+d.dv||0,disc=d.dt==='p'?sub*dv/100:(d.dt==='f'?dv:0);if(disc>sub)disc=sub;
  var net=sub-disc,gst=d.gt==='n'?0:net*p/100,tot=net+gst,tx='';
  var dr=disc>0?'<div><span>Discount'+(d.dt==='p'?' ('+dv+'%)':'')+'</span><span>- '+money(disc)+'</span></div>'+(d.gt!=='n'&&p?'<div><span>Taxable amount</span><span>'+money(net)+'</span></div>':''):'';
  if(d.gt==='cs'&&p)tx='<div><span>CGST @ '+p/2+'%</span><span>'+money(gst/2)+'</span></div><div><span>SGST @ '+p/2+'%</span><span>'+money(gst/2)+'</span></div>';
  else if(d.gt==='i'&&p)tx='<div><span>IGST @ '+p+'%</span><span>'+money(gst)+'</span></div>';
  var notes=d.notes?'<div class="nt"><b>Notes:</b> '+nl(d.notes)+'</div>':'';
+ var totHtml='<div class="tot"><div><span>Subtotal</span><span>'+money(sub)+'</span></div>'+dr+tx+'<div class="g"><span>Total ₹</span><span>'+money(tot)+'</span></div></div><div class="words">Rupees '+words(tot)+' only</div>';
  var inv=head(d.gt==='n'?'INVOICE':'TAX INVOICE',d.inv)+party('Bill to',false)
   +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsI+'</tbody></table>'
-  +'<div class="tot"><div><span>Subtotal</span><span>'+money(sub)+'</span></div>'+dr+tx+'<div class="g"><span>Total ₹</span><span>'+money(tot)+'</span></div></div>'
-  +'<div class="words">Rupees '+words(tot)+' only</div>'+notes
+  +totHtml+notes
   +(s.b.terms?'<div class="nt"><b>Bank / Terms:</b><br>'+nl(s.b.terms)+'</div>':'')
   +'<div class="grow"></div><div class="sig"><div>Customer signature</div><div>For '+NAME+'</div></div></div><div class="ft">Thank you for your business • Computer generated invoice</div>';
  var ch=head('DELIVERY CHALLAN',d.ch)+party('Deliver to',true)
-  +'<table class="t"><thead><tr><th class="c" style="width:7%">#</th><th>Description of goods / job work</th><th class="c" style="width:15%">HSN</th><th class="r" style="width:18%">Qty</th></tr></thead><tbody>'+rowsC+'</tbody></table>'+notes
-  +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>For '+NAME+'</div></div></div><div class="ft">Goods received in good condition • Not for sale</div>';
+  +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description of goods / job work</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsC+'</tbody></table>'+totHtml+notes
+  +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>For '+NAME+'</div></div></div><div class="ft">Goods received in good condition</div>';
  pInv.innerHTML=inv;pCh.innerHTML=ch;
  gstBox.style.display=d.gt==='n'?'none':'';dvBox.style.display=d.dt==='n'?'none':'';
 }
