@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Akshar Anodizing &amp; Powder Coating – Billing</title>
+<title>Invoice &amp; Delivery Challan</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
@@ -34,8 +34,9 @@ summary{cursor:pointer;font-size:13px;font-weight:600}
 /* ===== A5 pages ===== */
 .page{width:148mm;min-height:210mm;background:#fff;color:#111;font-size:10px;line-height:1.35;box-shadow:0 4px 18px rgba(15,42,71,.25);display:flex;flex-direction:column;position:relative;overflow:hidden}
 .page *{color:inherit}
-.hd{background:linear-gradient(120deg,#0f2a47,#1b4a7a);color:#fff;padding:7mm 8mm 5mm;display:flex;gap:10px;align-items:center}
-.lg{width:19mm;height:19mm;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;padding:1.5mm}
+.hd{background:linear-gradient(120deg,#0f2a47,#1b4a7a);color:#fff;padding:6mm 8mm 5mm;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ad{flex:1;text-align:right;font-size:9px;line-height:1.5;opacity:.95}
+.lg{height:22mm;min-width:22mm;max-width:60mm;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;padding:1.5mm}
 .lg img,.lg svg{max-width:100%;max-height:100%}
 .bn{font-size:21px;font-weight:800;letter-spacing:.08em;line-height:1}
 .bs{font-size:10.5px;font-weight:600;color:#fbbf24;letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
@@ -80,7 +81,7 @@ table.t{width:100%;border-collapse:collapse;margin-top:3mm}
 </style>
 </head>
 <body>
-<div class="top">Akshar Anodizing &amp; Powder Coating — Invoice &amp; Delivery Challan</div>
+<div class="top">Invoice &amp; Delivery Challan</div>
 <div class="app">
  <div class="panel">
   <button class="btn pri dlb" onclick="makePdf()">⬇ Download Invoice + Challan (one PDF)</button>
@@ -153,7 +154,7 @@ var fileLogo='';
 (function(){var i=new Image();i.onload=function(){fileLogo='logo.png';render()};i.src='logo.png'})();
 function logoHtml(){var src=s.b.logo||fileLogo;return src?'<img src="'+src+'" alt="">':MONO}
 function head(title,no){var b=s.b;
- return '<div class="hd"><div class="lg">'+logoHtml()+'</div><div><div class="bn">AKSHAR</div><div class="bs">Anodizing &amp; Powder Coating</div><div class="ba">'+nl(b.addr)+(b.phone?' &nbsp;|&nbsp; Ph: '+esc(b.phone):'')+(b.gstin?' &nbsp;|&nbsp; GSTIN: '+esc(b.gstin):'')+'</div></div></div><div class="stripe"></div>'
+ return '<div class="hd"><div class="lg">'+logoHtml()+'</div><div class="ad">'+nl(b.addr)+(b.phone?'<br>Ph: '+esc(b.phone):'')+(b.gstin?'<br>GSTIN: '+esc(b.gstin):'')+'</div></div><div class="stripe"></div>'
  +'<div class="bd"><div class="tl"><div class="pill">'+title+'</div><div class="mt"><b>No: '+esc(no)+'</b><br>Date: '+fdate(s.d.date)+(s.d.po?'<br>Ref: '+esc(s.d.po):'')+'</div></div>'}
 function party(label,showVeh){var d=s.d;
  return '<div class="two"><div class="box"><small>'+label+'</small><b>'+esc(d.cname)+'</b><br>'+nl(d.caddr)+(d.cgstin?'<br>GSTIN: '+esc(d.cgstin):'')+'</div>'+(showVeh?'<div class="box" style="max-width:36%"><small>Vehicle no.</small>'+esc(d.vehicle)+'</div>':'')+'</div>'}
@@ -173,10 +174,10 @@ function render(){
   +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsI+'</tbody></table>'
   +totHtml+notes
   +(s.b.terms?'<div class="nt"><b>Bank / Terms:</b><br>'+nl(s.b.terms)+'</div>':'')
-  +'<div class="grow"></div><div class="sig"><div>Customer signature</div><div>For '+NAME+'</div></div></div><div class="ft">Thank you for your business • Computer generated invoice</div>';
+  +'<div class="grow"></div><div class="sig"><div>Customer signature</div><div>Authorised signatory</div></div></div><div class="ft">Thank you for your business • Computer generated invoice</div>';
  var ch=head('DELIVERY CHALLAN',d.ch)+party('Deliver to',true)
   +'<table class="t"><thead><tr><th class="c" style="width:6%">#</th><th>Description of goods / job work</th><th class="c" style="width:12%">HSN</th><th class="r" style="width:14%">Qty</th><th class="r" style="width:14%">Rate</th><th class="r" style="width:16%">Amount</th></tr></thead><tbody>'+rowsC+'</tbody></table>'+totHtml+notes
-  +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>For '+NAME+'</div></div></div><div class="ft">Goods received in good condition</div>';
+  +'<div class="grow"></div><div class="sig"><div>Receiver signature</div><div>Authorised signatory</div></div></div><div class="ft">Goods received in good condition</div>';
  pInv.innerHTML=inv;pCh.innerHTML=ch;
  gstBox.style.display=d.gt==='n'?'none':'';dvBox.style.display=d.dt==='n'?'none':'';fit();
 }
@@ -249,7 +250,7 @@ async function makePdf(){
    }
   }
   var nm=(s.d.cname||'Customer').replace(/[^\w]+/g,'_');
-  pdf.save('Akshar_Inv'+s.d.inv+'_Challan'+s.d.ch+'_'+nm+'.pdf');
+  pdf.save('Inv'+s.d.inv+'_Challan'+s.d.ch+'_'+nm+'.pdf');
  }catch(e){alert('Could not create the PDF. Try "Print both" and choose Save as PDF.')}
  pv.style.overflow='';fit();btns.forEach(function(b){b.textContent=b.dataset.t;b.disabled=false});
 }
